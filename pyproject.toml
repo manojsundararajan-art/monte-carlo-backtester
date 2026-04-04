@@ -1,0 +1,118 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "monte-carlo-backtester"
+version = "1.0.0"
+description = "A flexible Monte Carlo backtesting framework for quantitative trading strategies"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["backtesting", "monte-carlo", "quantitative-finance", "trading", "simulation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+]
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+]
+data = [
+    "yfinance>=0.2.36",
+]
+garch = [
+    "arch>=5.6.0",
+    "statsmodels>=0.14.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-xdist>=3.3.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.4.0",
+    "pre-commit>=3.3.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+]
+all = [
+    "monte-carlo-backtester[viz,data,garch,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/monte-carlo-backtester"
+Documentation = "https://monte-carlo-backtester.readthedocs.io"
+Repository = "https://github.com/your-org/monte-carlo-backtester"
+"Bug Tracker" = "https://github.com/your-org/monte-carlo-backtester/issues"
+
+[project.scripts]
+mc-backtest = "monte_carlo_backtester.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["monte_carlo_backtester*"]
+
+# ─── Testing ────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "--cov=monte_carlo_backtester",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-fail-under=85",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m not slow')",
+    "integration: marks integration tests",
+]
+
+# ─── Coverage ────────────────────────────────────────────────────────────────
+[tool.coverage.run]
+source = ["monte_carlo_backtester"]
+omit = ["*/tests/*", "*/examples/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+# ─── Black formatting ─────────────────────────────────────────────────────────
+[tool.black]
+line-length = 99
+target-version = ["py310", "py311", "py312"]
+skip-string-normalization = false
+
+# ─── isort ───────────────────────────────────────────────────────────────────
+[tool.isort]
+profile = "black"
+line_length = 99
+known_first_party = ["monte_carlo_backtester"]
+
+# ─── mypy ─────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
